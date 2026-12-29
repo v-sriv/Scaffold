@@ -30,7 +30,7 @@ Boilerplate = {
 
 
 def main():
-    if not (sys.argv[1]):
+    if len(sys.argv) <= 1:
         folder_name = "front-end"
     else:
         folder_name = sys.argv[1]
