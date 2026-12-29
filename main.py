@@ -1,8 +1,10 @@
 import os
 
+DIRECTORY = os.getcwd()
+
 
 def main():
-    print(os.getcwd())
+    print(DIRECTORY)
 
 
 if __name__ == "__main__":
