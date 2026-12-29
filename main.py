@@ -1,5 +1,8 @@
+import os
+
+
 def main():
-    print("Hello from Scaffold!")
+    print(os.getcwd())
 
 
 if __name__ == "__main__":
