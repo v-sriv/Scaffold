@@ -1,4 +1,5 @@
 import os
+import sys
 
 DIRECTORY = os.getcwd()
 
@@ -29,9 +30,17 @@ Boilerplate = {
 
 
 def main():
-    file_path_HTML = os.path.join(DIRECTORY, "index.html")
-    file_path_CSS = os.path.join(DIRECTORY, "style.css")
-    file_path_JS = os.path.join(DIRECTORY, "script.js")
+    if not (sys.argv[1]):
+        folder_name = "front-end"
+    else:
+        folder_name = sys.argv[1]
+
+    directory = os.path.join(DIRECTORY, folder_name)
+    os.makedirs(directory, exist_ok=True)
+
+    file_path_HTML = os.path.join(directory, "index.html")
+    file_path_CSS = os.path.join(directory, "style.css")
+    file_path_JS = os.path.join(directory, "script.js")
 
     with open(file_path_HTML, "w", encoding="utf-8") as f:
         f.write(Boilerplate["HTML"])
